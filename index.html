@@ -95,6 +95,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:14px}
 
   <section id="contact"><h2>Contact</h2>
     <p>The best way to reach me is email: <a id="email">kartikeya20002@gmail.com</a></p>
+    <p id="call" hidden>Phone: <a id="phone"></a></p>
   </section>
   <footer>© <span id="year">2026</span> <span id="owner">Kartikeya Mishra</span></footer>
 </main>
@@ -109,6 +110,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:14px}
     company: "L7 Informatics",
     college: "BMS Collega of Engineering",
     email: "kartikeya20002@gmail.com",
+    phone: "+91 9336897677",   // leave empty to hide
     linkedin: "https://www.linkedin.com/in/kartikeya-mishra-/",   // full https:// links; leave one empty to hide its icon
     github: "https://github.com/kartikeya20002",
     leetcode: ""
@@ -128,7 +130,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:14px}
   put('#email', ME.email);
   put('#year', new Date().getFullYear());
   document.getElementById('email').href = 'mailto:' + ME.email;
-  document.getElementById('contact').hidden = !ME.email;
+  document.getElementById('contact').hidden = !ME.email && !ME.phone;
+  put('#phone', ME.phone);
+  document.getElementById('phone').href = 'tel:' + ME.phone.replace(/[^+\d]/g, '');
+  document.getElementById('call').hidden = !ME.phone;
 
   document.getElementById('links').innerHTML = Object.entries(ICONS).filter(([key]) => ME[key]).map(([key, [label, path]]) =>
     `<li><a data-key="${key}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></a></li>`).join('');
